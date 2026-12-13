@@ -1,7 +1,8 @@
 import copy, json, os, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
+SKILL = os.path.join(ROOT, "skills", "repo-polish")
+sys.path.insert(0, os.path.join(SKILL, "scripts"))
 import plan
 
 with open(plan.RUBRIC) as f:
@@ -21,7 +22,7 @@ class Plan(unittest.TestCase):
             self.assertEqual(sum(r[t] for r in RUBRIC.values()), 100, t)
 
     def test_rubric_text_lists_every_criterion(self):
-        with open(os.path.join(ROOT, "references/rubric.md"), encoding="utf-8") as f:
+        with open(os.path.join(SKILL, "references/rubric.md"), encoding="utf-8") as f:
             text = f.read()
         self.assertEqual([k for k in RUBRIC if f"`{k}`" not in text], [])
 

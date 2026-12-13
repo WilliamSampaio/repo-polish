@@ -41,14 +41,14 @@ GitHub accepts up to 20 topics of up to 50 characters, with lowercase letters, n
 
 | Criterion | `good` means |
 |---|---|
-| `license` | License file that GitHub recognizes, or clear terms when there are several |
+| `license` | License file that GitHub recognizes, or clear terms when there are several. Bundled content by other people has its own stated origin and terms |
 | `releases` | Versions published, with notes that say what changed and how to upgrade. Notes may live in the release, tag or changelog. `partial` if versions exist without notes, or a changelog announces versions that have no tag, release or package. `not_applicable` for content that is not versioned |
 | `security` | Private channel to report a vulnerability |
 | `contributing` | Setup to first pull request, plus useful issue forms. `not_applicable` if the project says it does not take contributions |
 
 ## Website
 
-Use `not_applicable` for all three if there is no site and the project does not need one. See [website-docs.md](website-docs.md).
+Use `not_applicable` for all three if there is no site, and say in the report whether one would be worth creating. See [website-docs.md](website-docs.md).
 
 `site_clarity`, `site_action`, `site_trust`
 

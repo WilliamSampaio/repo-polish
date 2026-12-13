@@ -16,6 +16,7 @@ There is nothing to install. Scripts use only the Python standard library and mu
 
 | Path | Purpose |
 |---|---|
+| `skills/repo-polish/` | Everything that is installed. The paths below are inside it |
 | `SKILL.md` | Instructions the agent always reads. Keep it short |
 | `references/` | Details read only when needed |
 | `assets/rubric.json` | Weights. Each project type must add up to 100 |
@@ -29,7 +30,7 @@ Explain the problem it solves and show evidence from several independent project
 ## Before opening a pull request
 
 1. Run the tests.
-2. If you changed instructions, run at least one prompt from `evals/evals.json` in a new agent session and describe the result.
+2. If you changed instructions, run at least one prompt from `skills/repo-polish/evals/evals.json` in a new agent session and describe the result.
 3. Add a line to `CHANGELOG.md`.
 
 Do not make the skill depend on a specific agent.

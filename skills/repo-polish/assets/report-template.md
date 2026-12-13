@@ -1,6 +1,6 @@
 # Report template
 
-Translate headings to the user's language. Drop sections that have nothing to say. Keep it to about one page before the plan.
+Translate headings to the user's language. Drop sections that have nothing to say, but always keep the Website row: without a site, write "none" and whether one is worth creating. Keep it to about one page before the plan.
 
 ---
 

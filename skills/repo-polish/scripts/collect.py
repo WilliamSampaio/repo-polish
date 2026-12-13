@@ -629,6 +629,13 @@ def main():
             facts["readme_link_check"] = check_links(readme["links"] + [i["src"] for i in readme["images"]], a.max_links)
     if meta:
         facts["site_source_candidates"] = site_sources(repo, pages, home)
+    if meta and meta.get("private"):
+        note("the repository is private: only people with access can open it or its links")
+        check = facts.get("readme_link_check")
+        if check:  # these pages answer 404 to anyone who is not logged in, so that proves nothing
+            own = re.compile(re.escape(f"https://github.com/{repo}") + r"(?![\w.-])", re.I)
+            check["unverified"] += [{"url": b["url"], "reason": "this repository is private"} for b in check["broken"] if own.match(b["url"])]
+            check["broken"] = [b for b in check["broken"] if not own.match(b["url"])]
     facts["not_verified"] = NOTES
     path = os.path.join(out_dir, "facts.json")
     with open(path, "w", encoding="utf-8") as f:

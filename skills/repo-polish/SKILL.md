@@ -4,7 +4,7 @@ description: Reviews how a GitHub repository presents itself (README, descriptio
 license: MIT
 compatibility: Needs Python 3.11+, git and internet access. A logged-in GitHub CLI (gh) or GITHUB_TOKEN is recommended, and required for private repositories.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   rules-verified: "2026-12-13"
 ---
 
@@ -54,7 +54,7 @@ Choose `app`, `library` or `cli`. Type hints in the facts are clues, not answers
 Read [references/rubric.md](references/rubric.md) and rate every criterion from evidence. Also read:
 
 - [references/branches.md](references/branches.md) if a branch was given, the target is a local folder, or the default branch has no README.
-- [references/website-docs.md](references/website-docs.md) if there is a website or a documentation site.
+- [references/website-docs.md](references/website-docs.md) always: it also says what to report when there is no website.
 
 Put ratings and tasks in `assessment.json`, outside the repository, following [references/plan-format.md](references/plan-format.md). Then:
 
@@ -90,4 +90,7 @@ End the report by offering the plan. Then:
 - Generated references such as docs.rs, pkg.go.dev and javadoc.io are real documentation for libraries. A simple project may need only its README.
 - Sites that need JavaScript look empty to the script. Open them in a browser if you can, or mark them as not verified.
 - The social preview image can only be changed in the GitHub web interface. Prepare the image and tell the user where to upload it.
+- Nobody else can open a private repository. Review it as it would look once public, and say so. Before suggesting to open it, warn that the full history becomes visible.
+- Music, images, fonts, texts and datasets by other people are not covered by the project's license. Check whether bundled ones state their origin and terms.
+- Compare the main README claims with the project itself. A feature that does not work hurts more than a missing one.
 - The website may live in another repository. `site_source_candidates` are guesses: confirm before proposing edits there.

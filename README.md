@@ -9,17 +9,13 @@ It is for maintainers, and works with agents that support the open Agent Skills 
 
 ## Quick start
 
-1. Install it in the folder shared by compatible agents, such as Codex:
+1. Install it with [Node.js](https://nodejs.org) 22.20 or newer, and choose your agents when asked:
 
    ```bash
-   git clone https://github.com/WilliamSampaio/repo-polish ~/.agents/skills/repo-polish
+   npx skills add WilliamSampaio/repo-polish -g
    ```
 
-   Claude Code reads a different folder, so add a link:
-
-   ```bash
-   mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/repo-polish ~/.claude/skills/repo-polish
-   ```
+   No Node.js? See [other ways to install](#other-ways-to-install).
 
 2. Open a new session in your agent and ask:
 
@@ -71,7 +67,7 @@ Every review includes:
 ## How it works
 
 1. A read-only script collects facts from GitHub, your files and public pages.
-2. Your agent reads the content and rates it against the [rubric](references/rubric.md).
+2. Your agent reads the content and rates it against the [rubric](skills/repo-polish/references/rubric.md).
 3. A second script validates the ratings, calculates the score and writes the plan.
 4. If you ask, the agent applies the plan on a new branch and checks the result.
 
@@ -89,18 +85,28 @@ The scripts read the GitHub API and open the links found in the repository, refu
 
 ## Troubleshooting
 
-- **The agent does not know the skill:** open a new session. If it still does not appear, check that `SKILL.md` is directly inside a folder named `repo-polish` in your agent's skills folder.
+- **The agent does not know the skill:** open a new session. If it still does not appear, check that `repo-polish/SKILL.md` is in your agent's skills folder, and not one level deeper.
 - **Rate limit or repository not found:** run `gh auth login`. Private repositories need an account with access.
+
+## Other ways to install
+
+**GitHub CLI**, in preview. Replace `claude-code` with your agent:
+
+```bash
+gh skill install WilliamSampaio/repo-polish repo-polish --scope user --agent claude-code
+```
+
+**By hand:** download the repository and copy the folder `skills/repo-polish` to your agent's skills folder. Many agents, including Codex, read `~/.agents/skills`. Claude Code reads `~/.claude/skills`.
 
 ## Update or remove
 
-To update:
+| Installed with | Update | Remove |
+|---|---|---|
+| `npx skills` | `npx skills update repo-polish -g` | `npx skills remove repo-polish -g` |
+| GitHub CLI | `gh skill update repo-polish` | Delete the `repo-polish` folder from your agent's skills folder |
+| By hand | Copy the folder again | Delete the folder |
 
-```bash
-git -C ~/.agents/skills/repo-polish pull
-```
-
-To uninstall, delete the folder `~/.agents/skills/repo-polish` and, if you created it, the link `~/.claude/skills/repo-polish`.
+**Cloned version 0.1.0 into your skills folder?** The skill moved inside the repository, so `git pull` stops it from loading. Remove that clone, and the link if you created one, then install again.
 
 ## Help and contributing
 

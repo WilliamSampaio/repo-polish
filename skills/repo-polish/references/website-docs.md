@@ -12,7 +12,13 @@ Answer these in order, as a first-time visitor:
 
 The script reads static HTML. It cannot measure phone width, speed or a page built by JavaScript. Check those in a browser at 390 px if you have one. Otherwise list them as not verified.
 
-A missing site is not a fault. A good README beats an empty site, and an empty Website field beats a broken link. Recommend a site only when the project has something the README cannot show well.
+A missing site is not a fault. A good README beats an empty site, and an empty Website field beats a broken link. Never leave the website out of the report. When there is none, say so, say that it does not lower the score, and judge whether one is worth creating. It usually is when:
+
+- The audience does not use GitHub, such as people who only want to download and run the program.
+- The product needs to be seen or tried.
+- Something outside GitHub sends people there, such as a QR code, a store page or an ad.
+
+If it is worth it, add a task with the structure and the text of the page. Otherwise say that the README is enough.
 
 When the Website field points to documentation or a package page, judge it as documentation and mark the site criteria `not_applicable`.
 

@@ -2,7 +2,8 @@ import json, os, subprocess, sys, tempfile, unittest
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
+SKILL = os.path.join(ROOT, "skills", "repo-polish")
+sys.path.insert(0, os.path.join(SKILL, "scripts"))
 import collect
 
 
@@ -71,7 +72,7 @@ class Safety(unittest.TestCase):
 class Local(unittest.TestCase):
     def collect(self, *args):
         out = tempfile.mkdtemp()
-        p = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/collect.py"), *args, "--no-web", "--out", out], capture_output=True, text=True)
+        p = subprocess.run([sys.executable, os.path.join(SKILL, "scripts/collect.py"), *args, "--no-web", "--out", out], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
         with open(os.path.join(out, "facts.json")) as f:
             return json.load(f)
