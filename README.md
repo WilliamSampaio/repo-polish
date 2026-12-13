@@ -15,7 +15,7 @@ It is for maintainers, and works with agents that support the open Agent Skills 
    npx skills add WilliamSampaio/repo-polish -g
    ```
 
-   No Node.js? See [other ways to install](#other-ways-to-install).
+   This installer collects [anonymous usage data](https://github.com/vercel-labs/skills#telemetry). Set `DISABLE_TELEMETRY=1` to turn that off, along with its security check. No Node.js? See [other ways to install](#other-ways-to-install).
 
 2. Open a new session in your agent and ask:
 
