@@ -2,7 +2,7 @@
 """Collect facts about how a GitHub repository is presented. Read-only.
 
 Writes facts.json and a copy of each README to the output folder, then prints a
-short summary. Standard library only, Python 3.9+.
+short summary. Standard library only, Python 3.11+.
 
 Examples:
   python3 scripts/collect.py https://github.com/owner/repo
@@ -14,7 +14,7 @@ Null means "not verified". Absence is reported as false, 0 or an empty value.
 Exit codes: 0 collected, 2 bad input, 3 repository not found or GitHub unreachable.
 """
 import argparse, base64, concurrent.futures as cf, datetime as dt, ipaddress, json, os, re, socket
-import ssl, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import ssl, subprocess, sys, tempfile, time, tomllib, urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
 API = "https://api.github.com"
@@ -334,14 +334,11 @@ def manifest_facts(files, read):
                 note(f"{name} could not be parsed")
         elif name in ("pyproject.toml", "Cargo.toml"):
             try:
-                import tomllib
                 j = tomllib.loads(text)
                 p = j.get("project") or j.get("package") or j.get("tool", {}).get("poetry") or {}
                 info = {k: p.get(k) for k in ("name", "description", "homepage", "repository", "urls", "license")}
                 hints += ["cli: pyproject.toml declares scripts"] * bool(p.get("scripts"))
                 hints += ["cli: Cargo.toml declares bin"] * bool(j.get("bin"))
-            except ImportError:
-                note(f"{name} was not parsed: needs Python 3.11+")
             except (ValueError, AttributeError):
                 note(f"{name} could not be parsed")
         out[name] = {k: v for k, v in info.items() if v not in (None, "")}
@@ -422,6 +419,12 @@ def repo_facts(repo, meta):
         "assets": len(stable[0].get("assets") or [])} if stable else None}
     ok, tags = soft(f"repos/{repo}/tags?per_page=1", "tags")
     out["has_tags"] = bool(tags) if ok else None
+    ok, runs = soft(f"repos/{repo}/actions/runs?branch={urllib.parse.quote(meta['default_branch'], safe='')}&event=push&per_page=30", "workflow results")
+    latest = {}
+    for r in (runs or {}).get("workflow_runs", []):  # newest first
+        if r.get("status") == "completed":
+            latest.setdefault(r["name"], r["conclusion"])
+    out["latest_workflow_results"] = latest if ok else None
     ok, prof = soft(f"repos/{repo}/community/profile", "community profile")
     files = (prof or {}).get("files") or {}
     out["community_profile"] = {k: bool(v) for k, v in files.items()} if prof else None  # includes files inherited from the owner
@@ -630,6 +633,9 @@ def main():
                   f"{len(m.get('missing_relative_targets', []))} missing targets) | license: {v['license'] or 'none'} | type hints: {'; '.join(v['type_hints']) or 'none'}")
     if r:
         print(f"description: {r['description'] or 'none'}\ntopics: {', '.join(r['topics'] or []) or 'none'}\nwebsite: {r['homepage'] or 'none'}\ncan push: {r['viewer_can_push']}")
+        failing = [k for k, c in (r["latest_workflow_results"] or {}).items() if c == "failure"]
+        if failing:
+            print(f"failing workflows on the default branch: {', '.join(failing)}")
     if facts.get("branches_with_readme"):
         print(f"README found in other branches: {', '.join(facts['branches_with_readme'])}")
     for n in NOTES:

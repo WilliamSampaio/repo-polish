@@ -29,7 +29,7 @@ It is for maintainers, and works with agents that support the open Agent Skills 
 
 You get a report in your language. Nothing in the repository changes unless you ask.
 
-**Requirements:** Python 3.9 or newer, git and internet access. Log in with the [GitHub CLI](https://cli.github.com) (`gh auth login`) to analyze private repositories and avoid the low anonymous rate limit. Tested on Linux and macOS.
+**Requirements:** Python 3.11 or newer, git and internet access. Log in with the [GitHub CLI](https://cli.github.com) (`gh auth login`) or set `GITHUB_TOKEN` to analyze private repositories and avoid the low anonymous rate limit. Tested on Linux and macOS.
 
 ## What you can ask
 
@@ -44,8 +44,25 @@ You get a report in your language. Nothing in the repository changes unless you 
 
 ## What you get
 
-<!-- example:start -->
-<!-- example:end -->
+An excerpt from the first review of this repository, on 2026-12-13, before the fixes it suggested:
+
+> **79/100 · ready · command-line tool**
+>
+> A visitor understands what the skill does and how to install it, but cannot see a result before installing.
+>
+> 1. **Show a real report in the README.** "What you get" describes the report without showing one.
+> 2. **Make the tests pass on every promised version.** The badge at the top shows a failure.
+> 3. **Publish version 0.1.0.** The changelog announces it, but there is no tag or release.
+>
+> | Area | Score |
+> |---|---:|
+> | README | 74 |
+> | Repository information | 75 |
+> | Trust and community | 82 |
+> | Documentation | 88 |
+
+Every review includes:
+
 
 - **A score by project type.** Applications, libraries and command-line tools are judged differently.
 - **Evidence for every finding.** What could not be checked is listed as not verified and stays out of the score.
@@ -71,14 +88,20 @@ The scripts read the GitHub API and open the links found in the repository, refu
 - Phone layout and pages built with JavaScript need an agent with a browser.
 - The social preview image must be uploaded by hand, because GitHub offers no API for it.
 
+## Troubleshooting
+
+- **The agent does not know the skill:** open a new session. If it still does not appear, check that `SKILL.md` is directly inside a folder named `repo-polish` in your agent's skills folder.
+- **Rate limit or repository not found:** run `gh auth login`. Private repositories need an account with access.
+
 ## Update or remove
+
+To update:
 
 ```bash
 git -C ~/.agents/skills/repo-polish pull
-rm -rf ~/.agents/skills/repo-polish ~/.claude/skills/repo-polish
 ```
 
-The first line updates. The second removes the skill.
+To uninstall, delete the folder `~/.agents/skills/repo-polish` and, if you created it, the link `~/.claude/skills/repo-polish`.
 
 ## Help and contributing
 

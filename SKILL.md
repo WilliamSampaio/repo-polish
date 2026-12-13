@@ -2,7 +2,7 @@
 name: repo-polish
 description: Reviews how a GitHub repository presents itself (README, description, topics, community files, website and documentation) and returns a scored report plus an implementation plan. Use when someone wants to audit, improve or rewrite a README, make a repository more professional or ready to publish, choose a description or topics, check whether a branch is ready to become the public face of a project, or asks why visitors do not understand or adopt it. Accepts a GitHub link, owner/repo or local folder, and an optional branch. Does not review code quality.
 license: MIT
-compatibility: Needs Python 3.9+ (3.11+ to read TOML manifests), git and internet access. A logged-in GitHub CLI (gh) or GITHUB_TOKEN is recommended, and required for private repositories.
+compatibility: Needs Python 3.11+, git and internet access. A logged-in GitHub CLI (gh) or GITHUB_TOKEN is recommended, and required for private repositories.
 metadata:
   version: "0.1.0"
   rules-verified: "2026-12-13"

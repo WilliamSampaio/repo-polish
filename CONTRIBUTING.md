@@ -10,7 +10,7 @@ cd repo-polish
 python3 -m unittest discover -s tests
 ```
 
-There is nothing to install. Scripts use only the Python standard library and must run on Python 3.9.
+There is nothing to install. Scripts use only the Python standard library and must run on Python 3.11.
 
 ## Where things are
 

@@ -13,7 +13,7 @@ A repository is **not ready** without a license or a working path to first use, 
 | `show` | Proof of what it does. App: real screenshot or recording. Library: minimal working example with its result. CLI: command with its real output, as text or recording |
 | `routes` | Clear links to what the README leaves out: docs, website, changelog |
 | `help` | Where to ask, where to report a bug, how to contribute |
-| `fit` | Requirements, supported versions or systems, project status and known limits. Library: also when not to use it |
+| `fit` | Requirements, supported versions or systems, project status and known limits. Nothing contradicts them, such as a failing build for a version the README promises. Library: also when not to use it |
 | `link_health` | No confirmed broken link, missing file or dead anchor |
 
 A logo or banner is not proof. Do not penalize length alone: penalize a visitor having to dig for the start. Move long option lists, per-distribution installs and troubleshooting to the docs, unless the README is the only manual.
@@ -42,7 +42,7 @@ GitHub accepts up to 20 topics of up to 50 characters, with lowercase letters, n
 | Criterion | `good` means |
 |---|---|
 | `license` | License file that GitHub recognizes, or clear terms when there are several |
-| `releases` | Versions published, with notes that say what changed and how to upgrade. `partial` if there are only tags or empty notes. A changelog counts. `not_applicable` for content that is not versioned |
+| `releases` | Versions published, with notes that say what changed and how to upgrade. Notes may live in the release, tag or changelog. `partial` if versions exist without notes, or a changelog announces versions that have no tag, release or package. `not_applicable` for content that is not versioned |
 | `security` | Private channel to report a vulnerability |
 | `contributing` | Setup to first pull request, plus useful issue forms. `not_applicable` if the project says it does not take contributions |
 
