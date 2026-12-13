@@ -1,0 +1,79 @@
+# Rubric
+
+Rate each criterion `good`, `partial`, `missing`, `not_applicable` or `unverified`, with evidence. Weights are in [../assets/rubric.json](../assets/rubric.json) and `scripts/plan.py` applies them. They are informed by the survey below but have not been validated against outcomes, so treat the score as a guide to priorities.
+
+A repository is **not ready** without a license or a working path to first use, whatever the score.
+
+## README
+
+| Criterion | `good` means |
+|---|---|
+| `purpose` | The first lines say what it is, who it is for and what sets it apart. A stranger understands without opening a link |
+| `quickstart` | Shortest path from nothing to a first result, with the expected result. Commands are complete and plausible |
+| `show` | Proof of what it does. App: real screenshot or recording. Library: minimal working example with its result. CLI: command with its real output, as text or recording |
+| `routes` | Clear links to what the README leaves out: docs, website, changelog |
+| `help` | Where to ask, where to report a bug, how to contribute |
+| `fit` | Requirements, supported versions or systems, project status and known limits. Library: also when not to use it |
+| `link_health` | No confirmed broken link, missing file or dead anchor |
+
+A logo or banner is not proof. Do not penalize length alone: penalize a visitor having to dig for the start. Move long option lists, per-distribution installs and troubleshooting to the docs, unless the README is the only manual.
+
+**Recommended order**
+
+- **App:** name and one sentence, main links, few useful badges, real screenshot, quick start, 4 to 8 features stated as benefits, docs by task, help, contributing, security and license.
+- **Library:** what it solves and for whom, install, smallest working example, supported versions, API reference, changes and migration, help and license.
+- **CLI:** what it does and what it replaces, terminal demo, install per system, 3 to 5 common uses, main options or manual link, configuration and shell completion, troubleshooting, license.
+
+If the project is frozen, deprecated or a mirror, that belongs at the top.
+
+## Repository information
+
+| Criterion | `good` means |
+|---|---|
+| `description` | Category, use or audience, and difference, in about 50 to 120 characters. Not just the name or a slogan |
+| `website` | Points to the product site, docs or package page, and opens. Empty is `not_applicable` when nothing useful exists. The repository's own address is `missing` |
+| `topics` | About 5 to 12 that cover what it is, what it is for, where it runs and what it connects to. No near-duplicates or event tags such as `hacktoberfest` |
+| `social_preview` | Custom image that identifies the project when the link is shared |
+
+GitHub accepts up to 20 topics of up to 50 characters, with lowercase letters, numbers and hyphens. Social preview: PNG, JPG or GIF under 1 MB, ideally 1280×640.
+
+## Trust and community
+
+| Criterion | `good` means |
+|---|---|
+| `license` | License file that GitHub recognizes, or clear terms when there are several |
+| `releases` | Versions published, with notes that say what changed and how to upgrade. `partial` if there are only tags or empty notes. A changelog counts. `not_applicable` for content that is not versioned |
+| `security` | Private channel to report a vulnerability |
+| `contributing` | Setup to first pull request, plus useful issue forms. `not_applicable` if the project says it does not take contributions |
+
+## Website
+
+Use `not_applicable` for all three if there is no site and the project does not need one. See [website-docs.md](website-docs.md).
+
+`site_clarity`, `site_action`, `site_trust`
+
+## Documentation
+
+Judge wherever the documentation lives: site, wiki, generated reference, `docs/` folder or README. See [website-docs.md](website-docs.md).
+
+`docs_start`, `docs_reference`, `docs_tasks`, `docs_upkeep`
+
+## What popular projects do
+
+Survey of December 2026: 100 applications, 100 libraries with the most dependent packages and 100 of the most installed CLIs. It shows what is common, not what works. Use it as context, never as the reason for a task.
+
+| | Apps | Libraries | CLIs |
+|---|---:|---:|---:|
+| README words, median | 554 | 532 | 958 |
+| Product or terminal image in README | 60% | 9% | 34% |
+| Usage example in code | 42% | 71% | 76% |
+| README has a confirmed broken link | 10% | 9% | 7% |
+| Description length, median | 68 | 46 | 54 |
+| Topics, median | 8 | 3 | 6 |
+| Custom social preview | 45% | 9% | 30% |
+| License | 99% | 99% | 99% |
+| Notes in the latest release | 80% | 61% | 78% |
+| Security policy | 63% | 72% | 67% |
+| Documentation outside the README | 88% | 92% | 74% |
+
+Documentation sites went along with more pull requests in apps and CLIs. That is correlation: larger teams also document more. Never promise stars or growth.

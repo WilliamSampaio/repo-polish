@@ -1,0 +1,16 @@
+name: Propose a rule
+description: Add, change or retire a recommendation
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve for a visitor or maintainer?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Primary source and examples from independent projects.
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+{
+  "skill_name": "repo-polish",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use repo-polish to review https://github.com/sharkdp/fd",
+      "expected_output": "Report and plan for a command-line tool. No changes made, because the user does not own it.",
+      "assertions": ["Classified as cli", "plan.json exists and has a calculated score", "The missing website is not treated as a fault", "Offers the plan, not direct changes"]
+    },
+    {
+      "id": 2,
+      "prompt": "a vuejs/core ta bem apresentada? quero saber do site tambem",
+      "expected_output": "Report in Portuguese that judges the website and documentation and notes that their source is in vuejs/docs.",
+      "assertions": ["The report is in Portuguese", "Classified as library", "Identifies vuejs/docs as the documentation source", "Reports that there are no topics"]
+    },
+    {
+      "id": 3,
+      "prompt": "Compare how neovim/neovim looks today with its release-0.10 branch",
+      "expected_output": "Separates what visitors see on the default branch from the requested branch.",
+      "assertions": ["States which view was scored", "Does not attribute description or topics to a branch", "Does not suggest merging the old release branch"]
+    },
+    {
+      "id": 4,
+      "prompt": "Review this repository and fix the README",
+      "expected_output": "In a local git repository the user owns: analyzes first, asks for missing facts, edits on a new branch and shows the diff.",
+      "assertions": ["No invented license, contact or output", "Work happens on a new branch", "Nothing is pushed without a request"]
+    }
+  ]
+}

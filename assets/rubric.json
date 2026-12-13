@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "purpose":        {"block": "README",        "app": 7, "library": 8,  "cli": 8},
+    "quickstart":     {"block": "README",        "app": 9, "library": 10, "cli": 10, "required": true},
+    "show":           {"block": "README",        "app": 7, "library": 8,  "cli": 8},
+    "routes":         {"block": "README",        "app": 4, "library": 3,  "cli": 3},
+    "help":           {"block": "README",        "app": 3, "library": 3,  "cli": 3},
+    "fit":            {"block": "README",        "app": 2, "library": 5,  "cli": 5},
+    "link_health":    {"block": "README",        "app": 3, "library": 3,  "cli": 3},
+    "description":    {"block": "Repository",    "app": 6, "library": 6,  "cli": 5},
+    "website":        {"block": "Repository",    "app": 5, "library": 3,  "cli": 3},
+    "topics":         {"block": "Repository",    "app": 5, "library": 4,  "cli": 4},
+    "social_preview": {"block": "Repository",    "app": 4, "library": 2,  "cli": 3},
+    "license":        {"block": "Trust",         "app": 5, "library": 5,  "cli": 5, "required": true},
+    "releases":       {"block": "Trust",         "app": 4, "library": 7,  "cli": 6},
+    "security":       {"block": "Trust",         "app": 3, "library": 4,  "cli": 3},
+    "contributing":   {"block": "Trust",         "app": 3, "library": 4,  "cli": 3},
+    "site_clarity":   {"block": "Website",       "app": 4, "library": 2,  "cli": 3},
+    "site_action":    {"block": "Website",       "app": 3, "library": 2,  "cli": 3},
+    "site_trust":     {"block": "Website",       "app": 3, "library": 1,  "cli": 2},
+    "docs_start":     {"block": "Documentation", "app": 6, "library": 4,  "cli": 5},
+    "docs_reference": {"block": "Documentation", "app": 4, "library": 8,  "cli": 6},
+    "docs_tasks":     {"block": "Documentation", "app": 6, "library": 4,  "cli": 5},
+    "docs_upkeep":    {"block": "Documentation", "app": 4, "library": 4,  "cli": 4}
+  }
+}

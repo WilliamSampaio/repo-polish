@@ -1,0 +1,22 @@
+name: Wrong finding or error
+description: The report was wrong, or the skill failed
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Repository reviewed
+      description: A public link, and the branch if you set one. Leave it out if private.
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+      description: Quote the finding or paste the error. Remove private data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Agent, system and Python version
+      placeholder: Codex, Ubuntu 26.04, Python 3.12
+    validations:
+      required: true
