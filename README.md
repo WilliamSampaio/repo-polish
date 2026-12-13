@@ -20,8 +20,10 @@ It is for maintainers, and works with agents that support the open Agent Skills 
 2. Open a new session in your agent and ask:
 
    ```text
-   Use repo-polish to review https://github.com/owner/repo
+   Use repo-polish to review https://github.com/WilliamSampaio/repo-polish
    ```
+
+   Then replace the link with your own repository.
 
 You get a report in your language. Nothing in the repository changes unless you ask.
 
@@ -34,6 +36,7 @@ You get a report in your language. Nothing in the repository changes unless you 
 | Review a public repository | `Use repo-polish on owner/repo` |
 | Review the folder you are in | `Review how this repository presents itself` |
 | Check a branch before merging it | `Use repo-polish on owner/repo, branch develop` |
+| Say where the website and documentation are | `Use repo-polish on owner/repo. The website is https://example.com and the docs are at https://docs.example.com` |
 | Get only the plan | `Give me the repo-polish plan for another agent to apply` |
 | Apply the changes | `Apply the high-priority tasks from the plan` |
 | See what is new | `Which repository trends should I consider?` |
@@ -62,7 +65,7 @@ Every review includes:
 - **A score by project type.** Applications, libraries and command-line tools are judged differently.
 - **Evidence for every finding.** What could not be checked is listed as not verified and stays out of the score.
 - **Ready-to-use text,** not just advice.
-- **A self-contained plan** in Markdown and JSON, with location, acceptance checks and risk for each task.
+- **A self-contained plan** in two files, `plan.md` to read and `plan.json` for other tools, with location, acceptance checks and risk for each task. See the [plan format](skills/repo-polish/references/plan-format.md).
 
 ## How it works
 

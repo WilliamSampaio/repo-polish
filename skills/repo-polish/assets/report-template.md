@@ -1,6 +1,6 @@
 # Report template
 
-Translate headings to the user's language. Drop sections that have nothing to say, but always keep the Website row: without a site, write "none" and whether one is worth creating. Keep it to about one page before the plan.
+Translate headings to the user's language. Drop sections that have nothing to say, but always keep the Website row: without a site, write "none" and whether one is worth creating. Keep the whole report to one page, about 500 words. Count them before sending and cut what the plan already says. Go longer only if the user asks for detail.
 
 ---
 
@@ -19,9 +19,11 @@ Scored: {branch or folder}, {date}. {Coverage, if below 100%}
 
 ## What already works
 
-- {Only specific things worth keeping}
+- {Up to 3 specific things worth keeping}
 
 ## Results
+
+{One row per area, one short reason each. No table of criteria}
 
 | Area | Score | Main reason |
 |---|---:|---|
@@ -35,6 +37,8 @@ Scored: {branch or folder}, {date}. {Coverage, if below 100%}
 
 **Now:** {quote}
 **Proposed:** {full text, ready to use}
+
+{Only the one or two short texts that matter most, such as the description or the opening. The others are in the plan}
 
 ## Today and after the branch
 
@@ -50,4 +54,4 @@ Scored: {branch or folder}, {date}. {Coverage, if below 100%}
 
 ## Next step
 
-{Path to plan.md and plan.json, inputs needed from the owner, and an offer to implement if they can push}
+{Number of tasks, path to plan.md and plan.json, inputs needed from the owner, and an offer to implement if they can push}

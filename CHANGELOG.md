@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Changed: the report has a firm limit of one page, about 500 words. Details and long replacement texts go in the plan.
+- Changed: the README starts with an example you can copy as is, shows how to give website and documentation addresses, and names the plan files.
+
 ## 0.1.1 - 2026-12-13
 
 - Changed: the skill moved to `skills/repo-polish/`, so installers can find it. If you cloned 0.1.0 into your skills folder, remove the clone and install again.

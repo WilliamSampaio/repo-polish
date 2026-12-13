@@ -66,7 +66,9 @@ It validates the file, calculates the score and writes `plan.md` and `plan.json`
 
 ### 5. Report
 
-Follow [assets/report-template.md](assets/report-template.md). Lead with the verdict and the three changes that matter most. Quote the current text before proposing a replacement, and write the replacement in full, ready to use.
+Follow [assets/report-template.md](assets/report-template.md). Lead with the verdict and the three changes that matter most. Quote the current text before proposing a replacement, and write the replacement in full, ready to use. Long replacements go in the plan, not in the report.
+
+Keep the report to one page, about 500 words, however many findings there are. The plan holds the rest. Do not list every criterion or repeat the plan's tasks: give the number of tasks and the path to the plan.
 
 Fewer, better tasks win: usually 3 to 8. Do not recommend something only because popular projects have it.
 
