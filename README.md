@@ -44,14 +44,14 @@ You get a report in your language. Nothing in the repository changes unless you 
 
 ## What you get
 
-An excerpt from the first review of this repository, on 2026-12-13, before the fixes it suggested:
+A summary, translated from Portuguese, of the first review of this repository on 2026-12-13, before the fixes it suggested:
 
 > **79/100 · ready · command-line tool**
 >
 > A visitor understands what the skill does and how to install it, but cannot see a result before installing.
 >
-> 1. **Show a real report in the README.** "What you get" describes the report without showing one.
-> 2. **Make the tests pass on every promised version.** The badge at the top shows a failure.
+> 1. **Make the tests pass on every promised version.** The badge at the top shows a failure.
+> 2. **Show a real report in the README.** "What you get" describes the report without showing one.
 > 3. **Publish version 0.1.0.** The changelog announces it, but there is no tag or release.
 >
 > | Area | Score |
@@ -62,7 +62,6 @@ An excerpt from the first review of this repository, on 2026-12-13, before the f
 > | Documentation | 88 |
 
 Every review includes:
-
 
 - **A score by project type.** Applications, libraries and command-line tools are judged differently.
 - **Evidence for every finding.** What could not be checked is listed as not verified and stays out of the score.
