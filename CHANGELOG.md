@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.1.2 - 2026-12-13
 
 - Changed: the report has a firm limit of 500 words. Details and long replacement texts go in the plan.
 - Changed: the README starts with an example you can copy as is, shows how to give website and documentation addresses, and names the plan files.

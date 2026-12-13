@@ -4,7 +4,7 @@ description: Reviews how a GitHub repository presents itself (README, descriptio
 license: MIT
 compatibility: Needs Python 3.11+, git and internet access. A logged-in GitHub CLI (gh) or GITHUB_TOKEN is recommended, and required for private repositories.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   rules-verified: "2026-12-13"
 ---
 
