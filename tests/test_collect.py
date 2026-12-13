@@ -98,5 +98,26 @@ class Local(unittest.TestCase):
             self.assertEqual(self.collect(d)["requested_view"]["readme"]["error"], "not read")
 
 
+class LostPage(unittest.TestCase):
+    def test_only_a_specific_page_that_ends_at_a_home_page(self):
+        self.assertTrue(collect.lost_page("https://a.org/page/1/layout", "https://a.org/"))
+        self.assertFalse(collect.lost_page("https://a.org/page/1/layout", "https://a.org/new/layout"))
+        self.assertFalse(collect.lost_page("https://a.org/", "https://a.org/"))
+        self.assertFalse(collect.lost_page("https://a.org/docs", "https://docs.a.org/"))
+
+
+class PrivateReporting(unittest.TestCase):
+    def facts(self, answer):
+        def api(path, body=None):
+            return answer if path.endswith("/private-vulnerability-reporting") else None
+        with mock.patch.object(collect, "api", api), mock.patch.object(collect, "token", lambda: None):
+            return collect.repo_facts("o/r", {"default_branch": "main"})["private_vulnerability_reporting"]
+
+    def test_unknown_is_not_disabled(self):
+        self.assertIs(self.facts({"enabled": True}), True)
+        self.assertIs(self.facts({"enabled": False}), False)
+        self.assertIsNone(self.facts(None))
+
+
 if __name__ == "__main__":
     unittest.main()

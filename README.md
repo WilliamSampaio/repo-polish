@@ -76,6 +76,8 @@ Every review includes:
 
 The rules draw on a survey of 300 popular applications, libraries and command-line tools made in December 2026. The weights are a proposal and have not been validated, so use the score to set priorities, not to compare projects.
 
+**The score varies between agents.** In six tests in December 2026, two agents reviewed the same repository separately. Their scores differed by up to 7 points, they gave the same rating to 15 to 20 of the 22 criteria, and once they disagreed on whether the repository was ready. Read the evidence, not just the number.
+
 ### What it accesses
 
 The scripts read the GitHub API and open the links found in the repository, refusing private network addresses. They use your existing GitHub login and send it only to `api.github.com`. Your agent may send repository content to its model provider, as in any other task.

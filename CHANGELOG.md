@@ -4,8 +4,13 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
-- Changed: the report has a firm limit of one page, about 500 words. Details and long replacement texts go in the plan.
+- Changed: the report has a firm limit of 500 words. Details and long replacement texts go in the plan.
 - Changed: the README starts with an example you can copy as is, shows how to give website and documentation addresses, and names the plan files.
+- Changed: clearer rules for choosing a rating, after two agents scored the same repository 15 points apart. A first example that fails as written now counts as missing.
+- Added: README links that now land on a home page are reported.
+- Added: the README says how much the score varies between agents.
+- Added: the facts say whether private vulnerability reporting is enabled.
+- Added: the report says when the reviewer also wrote what is being reviewed.
 
 ## 0.1.1 - 2026-12-13
 

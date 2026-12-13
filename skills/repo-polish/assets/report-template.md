@@ -1,13 +1,13 @@
 # Report template
 
-Translate headings to the user's language. Drop sections that have nothing to say, but always keep the Website row: without a site, write "none" and whether one is worth creating. Keep the whole report to one page, about 500 words. Count them before sending and cut what the plan already says. Go longer only if the user asks for detail.
+Translate headings to the user's language. Drop sections that have nothing to say, but always keep the Website row: without a site, write "none" and whether one is worth creating. Aim for 400 words in the whole report, tables included, and never pass 500. Count them with a command before sending and cut what the plan already says. Go longer only if the user asks for detail.
 
 ---
 
 # {owner/repo}: presentation review
 
 **{score}/100 · {ready or not ready} · {type}**
-Scored: {branch or folder}, {date}. {Coverage, if below 100%}
+Scored: {branch or folder}, {date}. {Coverage, if below 100%} {If you wrote or changed what is reviewed, say so}
 
 {Two sentences: what a first-time visitor understands today, and what stops them.}
 

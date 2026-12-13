@@ -289,6 +289,12 @@ def read_readme(path, text, files):
                                 and urllib.parse.unquote(u[1:]).lower() not in {a.lower() for a in anchors}]}
 
 
+def lost_page(url, final):
+    """A specific page that now answers with the home page of some site: the content is probably gone."""
+    page, end = urllib.parse.urlsplit(url), urllib.parse.urlsplit(final)
+    return len(page.path.strip("/").split("/")) > 1 and not end.path.strip("/") and not end.query
+
+
 def check_links(urls, limit):
     urls = [u for u in urls if u.startswith(("http://", "https://"))]
     if len(urls) > limit:
@@ -299,11 +305,12 @@ def check_links(urls, limit):
         r = fetch(u, "HEAD", 15)
         if r["status"] != 200:
             r = fetch(u, "GET", 20)
-        return u, r["status"], r.get("error")
+        return u, r["status"], r.get("error"), r["url"]
     with cf.ThreadPoolExecutor(8) as ex:
         res = list(ex.map(one, urls))
-    return {"checked": len(res), "broken": [{"url": u, "status": s} for u, s, _ in res if s in (404, 410)],
-            "unverified": [{"url": u, "reason": e} for u, s, e in res if s not in (200, 404, 410)]}
+    return {"checked": len(res), "broken": [{"url": u, "status": s} for u, s, _, _ in res if s in (404, 410)],
+            "unverified": [{"url": u, "reason": e} for u, s, e, _ in res if s not in (200, 404, 410)],
+            "redirected_to_home": [{"url": u, "final_url": f} for u, s, _, f in res if s == 200 and lost_page(u, f)]}
 
 
 # ---------------------------------------------------------------- files at one revision
@@ -428,6 +435,8 @@ def repo_facts(repo, meta):
     ok, prof = soft(f"repos/{repo}/community/profile", "community profile")
     files = (prof or {}).get("files") or {}
     out["community_profile"] = {k: bool(v) for k, v in files.items()} if prof else None  # includes files inherited from the owner
+    ok, pvr = soft(f"repos/{repo}/private-vulnerability-reporting", "private vulnerability reporting")
+    out["private_vulnerability_reporting"] = pvr.get("enabled") if pvr else None
     out["custom_social_preview"] = out["security_policy"] = None
     if token():
         owner, name = repo.split("/")

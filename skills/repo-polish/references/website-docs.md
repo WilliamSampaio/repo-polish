@@ -8,9 +8,9 @@ Answer these in order, as a first-time visitor:
 |---|---|---|
 | `site_clarity` | What is it, and what does it look like? | Concrete headline, product or example visible early, useful meta description |
 | `site_action` | How do I start? | One main action on the first screen that leads to download, install or docs |
-| `site_trust` | Can I trust it? | Opens without errors, works at phone width, and links to the code, docs, license and whoever maintains it |
+| `site_trust` | Can I trust it? | Opens without errors, works at phone width, and leads to the code, docs, license and whoever maintains it. A link to the repository is enough when it holds them |
 
-The script reads static HTML. It cannot measure phone width, speed or a page built by JavaScript. Check those in a browser at 390 px if you have one. Otherwise list them as not verified.
+The script reads static HTML. It cannot measure phone width, speed or a page built by JavaScript. Check those in a browser at 390 px if you have one. Otherwise list them as not verified. If the page is built by JavaScript and you did not open it in a browser, `site_clarity`, `site_action` and `site_trust` are all `unverified`.
 
 A missing site is not a fault. A good README beats an empty site, and an empty Website field beats a broken link. Never leave the website out of the report. When there is none, say so, say that it does not lower the score, and judge whether one is worth creating. It usually is when:
 
@@ -27,9 +27,9 @@ When the Website field points to documentation or a package page, judge it as do
 | Criterion | `good` means |
 |---|---|
 | `docs_start` | Path from installation to first result, in order |
-| `docs_reference` | Options, configuration or API are complete and findable. Generated reference counts |
-| `docs_tasks` | Guides for real goals, plus help for common problems |
-| `docs_upkeep` | Navigation or search that fits the size, version shown, and a way to correct a page |
+| `docs_reference` | Options, configuration or API are complete and findable. Generated reference counts. It does not have to be in the README: what matters is that links lead there |
+| `docs_tasks` | Guides for real goals, plus help for common problems. Count a problem as common only with evidence, such as repeated issues or a limit the project states |
+| `docs_upkeep` | Navigation or search that fits the size, version shown, and a way to correct a page. If the README is the only documentation, clear headings and content that matches the current version are enough |
 
 Size the need before recommending a portal. A CLI with a complete README and `--help` may need nothing else. Platforms, APIs and self-hosted software usually do.
 

@@ -56,6 +56,8 @@ Read [references/rubric.md](references/rubric.md) and rate every criterion from 
 - [references/branches.md](references/branches.md) if a branch was given, the target is a local folder, or the default branch has no README.
 - [references/website-docs.md](references/website-docs.md) always: it also says what to report when there is no website.
 
+If you wrote or changed what is being reviewed, say so in the report and read the files again before rating. Never rate from memory.
+
 Put ratings and tasks in `assessment.json`, outside the repository, following [references/plan-format.md](references/plan-format.md). Then:
 
 ```bash
@@ -68,7 +70,7 @@ It validates the file, calculates the score and writes `plan.md` and `plan.json`
 
 Follow [assets/report-template.md](assets/report-template.md). Lead with the verdict and the three changes that matter most. Quote the current text before proposing a replacement, and write the replacement in full, ready to use. Long replacements go in the plan, not in the report.
 
-Keep the report to one page, about 500 words, however many findings there are. The plan holds the rest. Do not list every criterion or repeat the plan's tasks: give the number of tasks and the path to the plan.
+Aim for 400 words in the report, tables included, and never pass 500, however many findings there are. Write it to a file outside the repository, count the words with a command, and cut until it fits. The plan holds the rest. Do not list every criterion or repeat the plan's tasks: give the number of tasks and the path to the plan.
 
 Fewer, better tasks win: usually 3 to 8. Do not recommend something only because popular projects have it.
 
@@ -88,7 +90,7 @@ End the report by offering the plan. Then:
 
 - Visitors see the default branch. Description, topics, website and releases belong to the whole repository, whatever the branch.
 - GitHub shows the README in `.github/` before the one in the root, and that one before `docs/`.
-- Community files may come from the owner's `.github` repository. Check `community_profile` and `security_policy` before reporting one as missing.
+- Community files may come from the owner's `.github` repository. Check `community_profile`, `security_policy` and `private_vulnerability_reporting` before reporting one as missing.
 - Generated references such as docs.rs, pkg.go.dev and javadoc.io are real documentation for libraries. A simple project may need only its README.
 - Sites that need JavaScript look empty to the script. Open them in a browser if you can, or mark them as not verified.
 - The social preview image can only be changed in the GitHub web interface. Prepare the image and tell the user where to upload it.
