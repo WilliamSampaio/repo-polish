@@ -1,4 +1,5 @@
 import json, os, subprocess, sys, tempfile, unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -42,6 +43,23 @@ class Readme(unittest.TestCase):
     def test_generated_docs_of_a_dependency_are_ignored(self):
         links = ["https://docs.rs/regex/latest", "https://docs.rs/my-tool"]
         self.assertEqual(collect.docs_candidates(links, "my_tool"), ["https://docs.rs/my-tool"])
+
+
+class SiteSources(unittest.TestCase):
+    def find(self, repo, home, others):
+        listing = [{"name": n, "full_name": f"o/{n}", "homepage": h} for n, h in others.items()]
+        with mock.patch.object(collect, "soft", return_value=(True, listing)):
+            return [c["repo"] for c in collect.site_sources(repo, [], home)]
+
+    def test_project_pages_on_the_same_host_are_unrelated(self):
+        others = {"game": "https://o.github.io/game/", "calc": "https://o.github.io/calc/", "o.github.io": "https://o.github.io"}
+        self.assertEqual(self.find("o/game", "https://o.github.io/game/", others), [])
+
+    def test_real_sources_are_kept(self):
+        self.assertEqual(self.find("o/tool", "https://o.github.io/manual/", {"manual": None, "calc": None}), ["o/manual"])
+        self.assertEqual(self.find("o/tool", "https://o.github.io", {"o.github.io": None, "calc": None}), ["o/o.github.io"])
+        self.assertEqual(self.find("o/tool", "https://tool.dev/", {"pages": "https://tool.dev/docs", "calc": "https://calc.dev"}), ["o/pages"])
+        self.assertEqual(self.find("o/tool", None, {"tool-website": None, "calc": ""}), ["o/tool-website"])
 
 
 class Safety(unittest.TestCase):

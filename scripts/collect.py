@@ -451,6 +451,14 @@ def find_readme_elsewhere(repo, default):
     return [n for n in names[:30] if soft(f"repos/{repo}/readme?ref={urllib.parse.quote(n, safe='')}", f"README in {n}")[1]]
 
 
+def site_key(url):
+    """What identifies a site. Project pages on github.io share the host, so the first folder counts too."""
+    p = urllib.parse.urlsplit(url if "://" in (url or "") else f"https://{url or ''}")
+    host = (p.hostname or "").lower()
+    folder = p.path.strip("/").split("/")[0].lower()
+    return f"{host}/{folder}" if host.endswith(".github.io") and folder else host
+
+
 def site_sources(repo, pages, home):
     """Repositories that may hold the website or docs. Candidates only: confirm before editing."""
     found = {}
@@ -459,12 +467,13 @@ def site_sources(repo, pages, home):
             m = re.match(r"https?://github\.com/([\w.-]+/[\w.-]+)/(edit|blob|tree)/", u)
             if m and m.group(1).lower() != repo.lower():
                 found.setdefault(m.group(1), f"source link on {page}")
-    host = urllib.parse.urlsplit(home or "").hostname or ""
+    site = site_key(home)
+    pages_repo = site.split("/")[-1] if ".github.io" in site else site  # owner.github.io/name is served by the repository "name"
     ok, repos = soft(f"users/{repo.split('/')[0]}/repos?per_page=100&sort=pushed", "other repositories of the owner")
     for r in repos or []:
         n = r["name"].lower()
-        same = host and not host.endswith("github.com") and host == (urllib.parse.urlsplit(r.get("homepage") or "").hostname or "")
-        if r["full_name"].lower() != repo.lower() and (same or (host and n == host) or re.search(re.escape(repo.split("/")[1].lower()) + r"[-_.](site|website|docs?|web|www)$", n)):
+        same = site and not site.endswith("github.com") and site == site_key(r.get("homepage"))
+        if r["full_name"].lower() != repo.lower() and (same or (site and n == pages_repo) or re.search(re.escape(repo.split("/")[1].lower()) + r"[-_.](site|website|docs?|web|www)$", n)):
             found.setdefault(r["full_name"], "same website field" if same else "name matches")
     return [{"repo": k, "why": v} for k, v in list(found.items())[:10]]
 
