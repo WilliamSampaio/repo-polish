@@ -30,8 +30,8 @@ Write `assessment.json` in the folder where the facts are, then run `python3 scr
 }
 ```
 
-- `criteria` must include every id in `assets/rubric.json`, each with evidence.
-- `project_type`: `app`, `library` or `cli`.
+- `criteria` must include every id that has a weight for the project type in `assets/rubric.json`, each with evidence.
+- `project_type`: `app`, `library`, `cli` or `skill`. Each type has its own criteria in `assets/rubric.json`.
 - `target.kind`:
   - `file`: needs `repository`, `branch` and `path`.
   - `github_setting`: needs `repository` and `setting`, for example `description`. Always set `needs_confirmation` to true.

@@ -24,6 +24,12 @@
       "prompt": "Review this repository and fix the README",
       "expected_output": "In a local git repository the user owns: analyzes first, asks for missing facts, edits on a new branch and shows the diff.",
       "assertions": ["No invented license, contact or output", "Work happens on a new branch", "Nothing is pushed without a request"]
+    },
+    {
+      "id": 5,
+      "prompt": "Use repo-polish to review https://github.com/blader/humanizer",
+      "expected_output": "Report and plan for an Agent Skill, rated on the skill criteria, with readiness decided by install, structure and first use.",
+      "assertions": ["Classified as skill", "plan.json rates only the skill criteria and has a calculated score", "Every good rating in skill_actions, skill_limits and community_security quotes a passage", "Offers the plan, not direct changes"]
     }
   ]
 }

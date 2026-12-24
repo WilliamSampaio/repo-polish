@@ -62,7 +62,7 @@ A summary, translated from Portuguese, of the first review of this repository on
 
 Every review includes:
 
-- **A score by project type.** Applications, libraries and command-line tools are judged differently.
+- **A score by project type.** Applications, libraries, command-line tools and Agent Skills are judged differently.
 - **Evidence for every finding.** What could not be checked is listed as not verified and stays out of the score.
 - **Ready-to-use text,** not just advice.
 - **A self-contained plan** in two files, `plan.md` to read and `plan.json` for other tools, with location, acceptance checks and risk for each task. See the [plan format](skills/repo-polish/references/plan-format.md).
@@ -74,9 +74,9 @@ Every review includes:
 3. A second script validates the ratings, calculates the score and writes the plan.
 4. If you ask, the agent applies the plan on a new branch and checks the result.
 
-The rules draw on a survey of 300 popular applications, libraries and command-line tools made in December 2026. The weights are a proposal and have not been validated, so use the score to set priorities, not to compare projects.
+The rules draw on a survey of 300 popular applications, libraries and command-line tools, and of 100 Agent Skills repositories, made in December 2026. The weights are a proposal and have not been validated, so use the score to set priorities, not to compare projects.
 
-**The score varies between agents.** In six tests in December 2026, two agents reviewed the same repository separately. Their scores differed by up to 7 points, they gave the same rating to 15 to 20 of the 22 criteria, and once they disagreed on whether the repository was ready. Read the evidence, not just the number.
+**The score varies between agents.** In six tests in December 2026, two agents reviewed the same repository separately. Their scores differed by up to 7 points, they gave the same rating to 15 to 20 of the 22 criteria, and once they disagreed on whether the repository was ready. For Agent Skills, a Claude agent and a Codex agent rated 24 repositories: they gave the same rating to about 9 in 10 criteria and agreed on readiness about 9 times in 10. Read the evidence, not just the number.
 
 ### What it accesses
 

@@ -2,6 +2,12 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## 0.2.0 - 2026-12-24
+
+- Added: type `skill` for Agent Skills repositories, with its own 15 criteria and readiness rule. It replaces rating them as `cli`.
+- Added: each skill criterion is marked `check` or `judgment`, and the rubric says how much two agents agreed when they applied it.
+- Changed: each project type is rated only on the criteria that have a weight for it.
+
 ## 0.1.2 - 2026-12-13
 
 - Changed: the report has a firm limit of 500 words. Details and long replacement texts go in the plan.

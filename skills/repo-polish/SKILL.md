@@ -4,7 +4,7 @@ description: Reviews how a GitHub repository presents itself (README, descriptio
 license: MIT
 compatibility: Needs Python 3.11+, git and internet access. A logged-in GitHub CLI (gh) or GITHUB_TOKEN is recommended, and required for private repositories.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   rules-verified: "2026-12-13"
 ---
 
@@ -43,10 +43,11 @@ If Python is unavailable, gather the same facts with `gh` and file reading, and 
 
 ### 3. Classify
 
-Choose `app`, `library` or `cli`. Type hints in the facts are clues, not answers. For other kinds, use the closest type and explain the choice:
+Choose `app`, `library`, `cli` or `skill`. Type hints in the facts are clues, not answers. For other kinds, use the closest type and explain the choice:
 
 - Framework or SDK: `library`
-- GitHub Action, plugin or agent skill: `cli`
+- GitHub Action or plugin: `cli`
+- Agent skill or collection of skills (`SKILL.md`): `skill`
 - Project with a library and a CLI: whichever the README puts first
 
 ### 4. Assess
