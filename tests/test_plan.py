@@ -11,15 +11,17 @@ TASK = {"id": "a", "title": "t", "priority": "high", "criteria": ["purpose"], "c
         "needs_confirmation": False, "needs_input": [], "target": {"kind": "file", "repository": "o/r", "branch": "main", "path": "README.md"}}
 
 
-def sample(**ratings):
-    return {"repository": "o/r", "branch": "main", "project_type": "cli", "language": "en", "tasks": [copy.deepcopy(TASK)],
-            "criteria": {k: {"rating": ratings.get(k, "good"), "evidence": "e"} for k in RUBRIC}}
+def sample(kind="cli", **ratings):
+    task = copy.deepcopy(TASK)
+    task["criteria"] = [next(k for k, r in RUBRIC.items() if r.get(kind))]
+    return {"repository": "o/r", "branch": "main", "project_type": kind, "language": "en", "tasks": [task],
+            "criteria": {k: {"rating": ratings.get(k, "good"), "evidence": "e"} for k, r in RUBRIC.items() if r.get(kind)}}
 
 
 class Plan(unittest.TestCase):
     def test_weights_add_up(self):
         for t in plan.TYPES:
-            self.assertEqual(sum(r[t] for r in RUBRIC.values()), 100, t)
+            self.assertEqual(sum(r.get(t, 0) for r in RUBRIC.values()), 100, t)
 
     def test_rubric_text_lists_every_criterion(self):
         with open(os.path.join(SKILL, "references/rubric.md"), encoding="utf-8") as f:
@@ -35,6 +37,16 @@ class Plan(unittest.TestCase):
     def test_readiness(self):
         self.assertFalse(plan.calculate(sample(license="missing"), RUBRIC)["ready"])
         self.assertIsNone(plan.calculate(sample(license="unverified"), RUBRIC)["ready"])
+
+    def test_skill_type(self):
+        self.assertEqual(plan.validate(sample("skill"), RUBRIC), [])
+        self.assertTrue(plan.calculate(sample("skill", readme_first_use="partial", readme_catalog="not_applicable"), RUBRIC)["ready"])
+        self.assertEqual(plan.calculate(sample("skill", readme_install="partial"), RUBRIC)["blockers"], ["readme_install"])
+        self.assertFalse(plan.calculate(sample("skill", readme_first_use="missing"), RUBRIC)["ready"])
+        self.assertEqual(plan.calculate(sample("skill", skill_actions="partial"), RUBRIC)["total"], 95)
+        a = sample("skill")
+        a["criteria"]["purpose"] = {"rating": "good", "evidence": "e"}
+        self.assertIn("criteria.purpose: unknown id", plan.validate(a, RUBRIC))
 
     def test_errors(self):
         a = sample()

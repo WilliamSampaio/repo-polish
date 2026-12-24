@@ -11,7 +11,7 @@ import argparse, json, os, sys
 RUBRIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "rubric.json")
 VALUE = {"good": 1.0, "partial": 0.5, "missing": 0.0}
 RATINGS = (*VALUE, "not_applicable", "unverified")
-TYPES = ("app", "library", "cli")
+TYPES = ("app", "library", "cli", "skill")
 PRIORITY = ("high", "medium", "low")
 NEEDS = {"file": ("repository", "branch", "path"), "github_setting": ("repository", "setting"), "external": ("where",)}
 
@@ -26,6 +26,8 @@ def validate(a, rubric):
     err = [f"{k}: required text" for k in ("repository", "branch", "language") if not filled(a.get(k))]
     if a.get("project_type") not in TYPES:
         err.append(f"project_type: use one of {', '.join(TYPES)}")
+    else:
+        rubric = used(rubric, a["project_type"])
     rated = a.get("criteria")
     if not isinstance(rated, dict):
         err.append("criteria: required object")
@@ -77,8 +79,19 @@ def validate(a, rubric):
     return err
 
 
+def used(rubric, kind):
+    """Each type is rated only on the criteria that carry a weight for it."""
+    return {k: r for k, r in rubric.items() if r.get(kind)}
+
+
+def fails(r, rating):
+    """required: true fails on missing; required: "good" fails on anything below good."""
+    return rating == "missing" or (r.get("required") == "good" and rating == "partial")
+
+
 def calculate(a, rubric):
     kind, blocks = a["project_type"], {}
+    rubric = used(rubric, kind)
     got = known = applicable = 0
     for k, r in rubric.items():
         rating, weight = a["criteria"][k]["rating"], r[kind]
@@ -93,7 +106,7 @@ def calculate(a, rubric):
         b[0] += weight * VALUE[rating]
         b[1] += weight
     pct = lambda x, y: round(100 * x / y) if y else None
-    blockers = [k for k, r in rubric.items() if r.get("required") and a["criteria"][k]["rating"] == "missing"]
+    blockers = [k for k, r in rubric.items() if r.get("required") and fails(r, a["criteria"][k]["rating"])]
     unknown = [k for k, r in rubric.items() if r.get("required") and a["criteria"][k]["rating"] == "unverified"]
     return {"total": pct(got, known), "verified_percent": pct(known, applicable), "ready": False if blockers else None if unknown else True,
             "blockers": blockers, "required_unverified": unknown, "blocks": {b: pct(*v) for b, v in blocks.items()}}

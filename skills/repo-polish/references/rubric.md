@@ -14,7 +14,7 @@ One fault lowers one criterion, the one whose definition names it.
 
 Write the evidence from the files as they are now, not from memory.
 
-A repository is **not ready** without a license or a working path to first use, whatever the score.
+A repository is **not ready** without a license or a working path to first use, whatever the score. Agent skills have their own rule, in [Agent skills](#agent-skills).
 
 ## README
 
@@ -70,9 +70,48 @@ Judge wherever the documentation lives: site, wiki, generated reference, `docs/`
 
 `docs_start`, `docs_reference`, `docs_tasks`, `docs_upkeep`
 
+## Agent skills
+
+Type `skill` uses only the criteria in this section, and none of the ones above. When the repository holds several skills, rate the README for the whole collection and the `SKILL.md` of the skill the user named. If nobody named one, rate the main one. Do not extrapolate from one `SKILL.md` to the others.
+
+**Kind** says how much reading a criterion takes. A `check` criterion is decided by checking whether something is there. A `judgment` criterion depends on reading the text.
+
+| Criterion | Kind | `good` means | `partial` means |
+|---|---|---|---|
+| `readme_purpose` | judgment | Says what the skill does and when to use it. For a collection, what it covers and for whom: each skill's purpose belongs to `readme_catalog` | Says what it is, but not what it is for or when to use it |
+| `readme_install` | check | Install path that can be followed as written | A path with steps missing |
+| `readme_first_use` | check | A concrete request to the agent **and** the described result: what is produced or what changes. The result may be a sentence, sample output, image or GIF | Only one of the two, or a generic request such as "ask the agent to use the skill" |
+| `readme_catalog` | check | Each skill has a name, a purpose and a link that reaches its `SKILL.md`, its folder or its own page in at most one click. `not_applicable` for a single skill | Names and purposes, but links go to the repository root, a general folder or a badge, or there are no links |
+| `skill_structure` | check | Valid YAML frontmatter, `name` equal to the folder name, non-empty `description`. `missing` without frontmatter or with invalid YAML | Valid frontmatter, but `name` differs from the folder, or `description` is empty |
+| `skill_description` | judgment | Names at least one specific task, meaning an action with an object or domain. The imperative works ("Extract clean Markdown from HTML pages") and so does "Use when <task>". A list of tasks with objects counts | Only a label or domain without an action ("Router for all X skills"), only types or formats, or an action without an object ("Research the last 30 days") |
+| `skill_actions` | judgment | Reading only `SKILL.md`, the agent knows the first step of the main task and when it is done. The main task is the one the `description` names. Steps or per-scenario sections that cover it from start to end count | The main task is left to reference material (rules, best practices, API lists), and steps cover only side tasks such as migration or troubleshooting |
+| `skill_limits` | judgment | Requirements (tools, versions, permissions, dependencies) and limits (what it does not do, when not to use it, constraints on the result), in `SKILL.md` or a file it links to directly. Limits alone are enough when nothing is required | Only requirements or only limits, when both apply |
+| `repo_description` | check | Description and topics identify the product | Generic description, or no topics |
+| `repo_license` | check | License file in the repository, including one the API detects, or a named license with a link to its full text | License named only in the README or the frontmatter, with no file and no link |
+| `repo_updates` | check | Releases or tags with notes, a changelog, or a version number together with how to update | One isolated element: a migration note, a version without a changelog, or an update command without versions |
+| `community_help` | check | Says how to ask for help, report problems and contribute. Saying how to report problems and that contributions are not accepted also counts | Issues are open or there is a contact, with no instructions |
+| `community_security` | judgment | A concrete measure for each risk that applies: asking before changing files, working read-only, minimal-scope credentials, not printing secrets. Generic warnings such as "AI can make mistakes" do not count. Valid in `SKILL.md` or the README | A concrete measure for some of the risks that apply, but not all |
+| `web_discovery` | check | A dedicated site or portal makes the skill or collection easy to find | Present but incomplete |
+| `web_reference` | check | A dedicated site or portal explains first use or gives reference | Present but incomplete |
+
+- **Security risks.** The risks are running scripts, using credentials, accessing the network, handling sensitive data and changing the user's existing files. Creating new output files does not count. Name in the evidence the risks that apply. Use `not_applicable` only if none applies.
+- **Quote the passage.** For `good` in `skill_actions`, `skill_limits` and `community_security`, the evidence quotes the passage that supports it.
+- **Websites.** Rate both `web_*` `not_applicable` when there is no dedicated site or portal. A directory such as skills.sh, a package registry, an article, generic docs of a related product and GitHub itself are not dedicated sites. A dedicated page you could not open is `unverified`.
+- **Between `partial` and `good`.** Note the doubt in the evidence and decide by the table's wording.
+
+**Ready.** A skill repository is ready when `readme_install` and `skill_structure` are `good` and `readme_first_use` is at least `partial`. That means it can be installed, the agent can load it, and there is at least one usage example. The license, the description and everything else count only in the score. Recommend a license anyway: 9 in 100 of the surveyed skill repositories had none.
+
+**How much the score varies.** In December 2026, a Claude agent and a Codex agent rated 24 skill repositories separately, using these definitions, over three rounds. Results:
+
+- They gave the same rating to 330 of 360 criteria, which is 89% to 94% per round. In the last round, the `judgment` criteria agreed in 29 of 32 cases and the `check` criteria in 78 of 88.
+- In 23 repositories their scores were at most 8 points apart. In the remaining one they were 19.4 points apart.
+- They agreed on readiness 21 times in 24, though the rule changed between rounds. The current rule was tested blind on 8 repositories, and the agents agreed on 7.
+
+Each revision of the definitions moved the disagreement to another criterion instead of removing it. Expect about one criterion in ten, and about one readiness decision in ten, to differ between agents, so read the evidence, not just the number. Agreement between two agents does not validate the weights. Nothing in this rubric measures whether the skill works. In a separate pilot with five skills, one activated every time a request asked for its job by name, but in none of the nine real tasks.
+
 ## What popular projects do
 
-Survey of December 2026: 100 applications, 100 libraries with the most dependent packages and 100 of the most installed CLIs. It shows what is common, not what works. Use it as context, never as the reason for a task.
+Survey of December 2026: 100 applications, 100 libraries with the most dependent packages and 100 of the most installed CLIs. A separate survey of 100 Agent Skills repositories found READMEs with a median of 1,351 words and descriptions with a median of 108 characters; 91 had a license file and 33 a security policy. It shows what is common, not what works. Use it as context, never as the reason for a task.
 
 | | Apps | Libraries | CLIs |
 |---|---:|---:|---:|

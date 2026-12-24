@@ -21,6 +21,21 @@
     "docs_start":     {"block": "Documentation", "app": 6, "library": 4,  "cli": 5},
     "docs_reference": {"block": "Documentation", "app": 4, "library": 8,  "cli": 6},
     "docs_tasks":     {"block": "Documentation", "app": 6, "library": 4,  "cli": 5},
-    "docs_upkeep":    {"block": "Documentation", "app": 4, "library": 4,  "cli": 4}
+    "docs_upkeep":    {"block": "Documentation", "app": 4, "library": 4,  "cli": 4},
+    "readme_purpose":    {"block": "README",       "skill": 10},
+    "readme_install":    {"block": "README",       "skill": 10, "required": "good"},
+    "readme_first_use":  {"block": "README",       "skill": 10, "required": true},
+    "readme_catalog":    {"block": "README",       "skill": 5},
+    "skill_structure":   {"block": "SKILL.md",     "skill": 10, "required": "good"},
+    "skill_description": {"block": "SKILL.md",     "skill": 5},
+    "skill_actions":     {"block": "SKILL.md",     "skill": 10},
+    "skill_limits":      {"block": "SKILL.md",     "skill": 5},
+    "repo_description":  {"block": "Repository",   "skill": 5},
+    "repo_license":      {"block": "Repository",   "skill": 5},
+    "repo_updates":      {"block": "Repository",   "skill": 5},
+    "community_help":    {"block": "Community",    "skill": 5},
+    "community_security":{"block": "Community",    "skill": 5},
+    "web_discovery":     {"block": "Website",      "skill": 5},
+    "web_reference":     {"block": "Website",      "skill": 5}
   }
 }
