@@ -35,6 +35,7 @@ You get a report in your language. Nothing in the repository changes unless you 
 |---|---|
 | Review a public repository | `Use repo-polish on owner/repo` |
 | Review the folder you are in | `Review how this repository presents itself` |
+| Review an Agent Skills repository | `Use repo-polish on owner/skills-repo, skill pdf-tools` |
 | Check a branch before merging it | `Use repo-polish on owner/repo, branch develop` |
 | Say where the website and documentation are | `Use repo-polish on owner/repo. The website is https://example.com and the docs are at https://docs.example.com` |
 | Get only the plan | `Give me the repo-polish plan for another agent to apply` |
@@ -59,6 +60,8 @@ A summary, translated from Portuguese, of the first review of this repository on
 > | Repository information | 75 |
 > | Trust and community | 82 |
 > | Documentation | 88 |
+
+This review used version 0.1.0. Since 0.2.0, Agent Skills repositories like this one are rated with their own criteria, so a new review shows the type `skill` and a different score.
 
 Every review includes:
 
