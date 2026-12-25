@@ -44,24 +44,22 @@ You get a report in your language. Nothing in the repository changes unless you 
 
 ## What you get
 
-A summary, translated from Portuguese, of the first review of this repository on 2026-12-13, before the fixes it suggested:
+A shortened English translation of a review of this repository with version 0.2.0 on 2026-12-24, before this sample was updated. The skill reviewed its own repository, so the score illustrates the report format rather than an independent endorsement:
 
-> **79/100 · ready · command-line tool**
+> **100/100 · ready · Agent Skill**
 >
-> A visitor understands what the skill does and how to install it, but cannot see a result before installing.
+> A visitor learns what the skill does, installs it with one command and sees an example request and result.
 >
-> 1. **Make the tests pass on every promised version.** The badge at the top shows a failure.
-> 2. **Show a real report in the README.** "What you get" describes the report without showing one.
-> 3. **Publish version 0.1.0.** The changelog announces it, but there is no tag or release.
+> 1. **Update the sample report.** It shows a review made with version 0.1.0, which rated this repository as a command-line tool. Since 0.2.0, Agent Skills have their own type and criteria.
 >
 > | Area | Score |
 > |---|---:|
-> | README | 74 |
-> | Repository information | 75 |
-> | Trust and community | 82 |
-> | Documentation | 88 |
+> | README | 100 |
+> | SKILL.md | 100 |
+> | Repository information | 100 |
+> | Community | 100 |
 
-This review used version 0.1.0. Since 0.2.0, Agent Skills repositories like this one are rated with their own criteria, so a new review shows the type `skill` and a different score.
+The finding above was addressed by updating this sample.
 
 Every review includes:
 

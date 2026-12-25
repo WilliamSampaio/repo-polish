@@ -4,7 +4,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
-- Changed: the README says which version produced the sample report, and shows how to review an Agent Skills repository.
+- Changed: the README shows a real version 0.2.0 review of an Agent Skills repository and how to request one.
 
 ## 0.2.0 - 2026-12-24
 
