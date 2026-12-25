@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Changed: the README says which version produced the sample report, and shows how to review an Agent Skills repository.
+
 ## 0.2.0 - 2026-12-24
 
 - Added: type `skill` for Agent Skills repositories, with its own 15 criteria and readiness rule. It replaces rating them as `cli`.
